@@ -8,9 +8,7 @@
 **returns**
 - `EventEmitter`
 
-### Events
-
-#### ready
+#### Event 'ready'
 when application configuration has loaded.
 
 **returns**
