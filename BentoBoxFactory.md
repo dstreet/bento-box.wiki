@@ -1,5 +1,3 @@
-## BentoBoxFactory
-
 ### getInstance([config], [cb])
 
 **parameters**
