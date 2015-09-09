@@ -2,4 +2,4 @@
 - [BentoBoxFactory](BentoBoxFactory)
 - [BentoBox](BentoBox)
 - [Collections](Collections)
-- [Loader](Loader)
+- [Module Loader](Module-Loader)
