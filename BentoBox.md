@@ -29,7 +29,7 @@ Alias for `loadWithCollectionMap()`
 
 ### loadWithCollectionMap(dir, [collectionName], [as], [ignore])
 Load modules from a directory. Optionally, attach a collection to each requested resource.
-See [Loader](Loader) for more information.
+See [Module Loader](Module-Loader) for more information.
 
 **parameters**
 - `dir` String - The path to the directory
@@ -43,7 +43,7 @@ See [Loader](Loader) for more information.
 
 ### loadWithCollectionArray(dir, [collectionName], [as], [ignore])
 The same as `loadWithCollectionMap` except collection data is attached as an array.
-See [Loader](Loader) for more information.
+See [Module Loader](Module-Loader) for more information.
 
 **parameters**
 - `dir` String - The path to the directory
