@@ -22,6 +22,53 @@ loader.on('end', function(allModules) {
 })
 ```
 
+
+## Passing a Collection to Modules
+
+When loading modules, it may be necessary to include a collection in the context of a module. This is particularly helpful when application controllers need to access model data. In such cases, the developer could pass the model collection to the module loader.
+
+```javascript
+// app.js
+var loader = bento.load('/controllers', 'models')
+
+loader.on('end', function(controllers) {
+    // Do something with the controllers
+})
+
+// controllers/home.js
+module.exports = {
+    index: function(req, res) {
+        res.send(models.data)
+    }
+}
+```
+
+Additionally, the collection can be renamed to something more appropriate within the context of the modules to be loaded:
+
+```javascript
+// app.js
+var loader = bento.load('/controllers', 'models', 'dataModels')
+
+loader.on('end', function(controllers) {
+    // Do something with the controllers
+})
+
+// controllers/home.js
+module.exports = {
+    index: function(req, res) {
+        res.send(dataModels.data)
+    }
+}
+```
+
+## Ignoring Files
+
+When loading modules from a directory, there will sometimes be files that need to be ignored; Specifically, those which cannot be parsed. By default, the module loader will ignore any dot files, but this can be changed by passing a RegExp as the fourth parameter:
+
+```javascript
+var loader = bento.load('/controllers', 'models', 'dataModels', /\.jsx$/)
+```
+
 ## Directory -> Object Relationship
 
 When loading a directory, file names are converted to object keys, and the modules exported from the file are the property's value. For example, a call the the module loader with the following `config` directory would return:
